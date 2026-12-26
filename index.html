@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>aVushtep Micro Finance - Loans $10 to $500</title>
+<style>
+*{box-sizing:border-box;font-family:Arial}
+body{background:#0F172A;margin:0;padding:15px}
+.box{max-width:600px;margin:auto;background:#F8F7F2;padding:0;border-radius:16px;overflow:hidden}
+.logoHeader{background:#0F172A;text-align:center;padding:20px 15px 10px}
+.logoHeader img{width:110px;height:110px;object-fit:cover;border-radius:50%;border:3px solid #C9A227;background:white}
+.logoHeader h1{color:white;margin:10px 0 2px;font-size:26px}
+.logoHeader h1 span{color:#C9A227}
+.logoHeader p{color:#C9A227;margin:2px;font-size:13px}
+.topBar{background:#C9A227;color:#0F172A;padding:10px;text-align:center;font-weight:bold;font-size:13px}
+.content{padding:15px}
+input,select,textarea{width:100%;padding:12px;margin:8px 0;border:1px solid #ddd;border-radius:10px;font-size:16px;background:white}
+button{width:100%;padding:14px;background:#0F172A;color:#C9A227;border:none;border-radius:10px;font-size:16px;font-weight:bold;margin-top:6px}
+.goldBtn{background:#C9A227;color:#0F172A}
+.alert{background:#FFF8E1;border:1px solid #C9A227;padding:14px;border-radius:10px;margin:15px 0;text-align:center;font-weight:bold}
+.hidden{display:none}
+.tabs{display:flex;gap:8px;margin:15px 0}
+.tabs button{flex:1;padding:12px;font-size:14px}
+.tabs .active{background:#C9A227;color:#0F172A}
+.dash{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:15px 0}
+.card{padding:16px;border-radius:12px;text-align:center;background:white;border:1px solid #E5E0D0}
+.card small{display:block;font-size:12px;color:#666;text-transform:uppercase}
+.card b{font-size:22px;color:#0F172A}
+.profitCard{background:#0F172A;border:1px solid #C9A227}
+.profitCard small{color:#C9A227}
+.profitCard b{color:#C9A227;font-size:26px}
+.client{border:1px solid #E5E0D0;padding:15px;border-radius:12px;margin-top:12px;background:white}
+.client.due{border-left:5px solid #C9A227}
+.client.over{border-left:5px solid #8B1E1E}
+.client.pending{border-left:5px solid #0F172A;background:#FFFBEA}
+.wa{display:inline-block;background:#0F172A;color:#C9A227;padding:10px 15px;border-radius:20px;text-decoration:none;font-weight:bold;margin-top:8px}
+.del{background:white;color:#333;padding:8px 12px;border:1px solid #ccc;border-radius:8px;margin-top:8px}
+.paidBtn{background:#0F172A;color:white;padding:8px 12px;border:none;border-radius:8px;margin-top:8px;margin-left:5px}
+.sectionTitle{font-size:18px;font-weight:bold;margin-top:20px;color:#0F172A}
+.footer{text-align:center;font-size:12px;color:#999;margin-top:20px;padding:0 10px 15px}
+.note{background:white;border:1px solid #E5E0D0;padding:12px;border-radius:10px;font-size:13px;color:#555}
+.products{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
+.products div{background:white;border:1px solid #E5E0D0;padding:10px;border-radius:10px;font-size:13px}
+.chargesBox{display:none;background:#FFF8E1;border:1px solid #C9A227;padding:14px;border-radius:10px;margin:10px 0}
+.chargesBox p{margin:5px 0}
+</style>
+</head>
+<body>
+<div class="box">
+<div class="logoHeader">
+<img src="logo.jpg" alt="aVushtep Logo" onerror="this.src='logo.jpeg'; this.onerror=null;">
+<h1>a<span>Vushtep</span> Micro Finance</h1>
+<p>Fast • Fair • Friendly | Masvingo, Zimbabwe</p>
+<p>0775 213 762 | tendaipvushe@gmail.com</p>
+</div>
+<div class="topBar">💰 LOANS $10 TO $500 | 20% INTEREST | 1 MONTH</div>
+<div class="content">
+<div class="tabs">
+<button id="tabApply" class="active" onclick="showTab('apply')">📝 APPLY FOR LOAN</button>
+<button id="tabOwner" onclick="showTab('owner')">🔒 OWNER</button>
+</div>
+<div id="applyPage">
+<div class="note"><b>Welcome to aVushtep!</b><br>Fast, Flexible & Affordable Loans for Traders, Farmers, Youth, Women Groups & Entrepreneurs.</div>
+<div class="products">
+<div>🏪 <b>Business Loans</b><br>Boost your shop, stock & expand</div>
+<div>🎓 <b>School Fees Loans</b><br>Pay school fees on time</div>
+<div>⚡ <b>Emergency Loans</b><br>Quick support for urgent needs</div>
+<div>💼 <b>Salary Loans</b><br>For salaried workers</div>
+</div>
+<div class="note">✅ <b>Requirements:</b> ID, Proof of Residence, Collateral equivalent to loan<br>✅ <b>How to Apply:</b> 1. Fill form 2. See your charges 3. Send to Tendai</div>
+<br>
+<h3 style="color:#0F172A">Apply Now - $10 to $500</h3>
+<input id="a_first" placeholder="First Name">
+<input id="a_last" placeholder="Surname">
+<input id="a_phone" placeholder="Your Phone e.g 0775213762">
+<input id="a_amount" type="number" placeholder="How much? $10 - $500" oninput="calculateCharges()">
+<select id="a_period"><option value="14">2 Weeks - 14 Days</option><option value="30" selected>1 Month - 30 Days</option></select>
+<div id="chargesBox" class="chargesBox">
+<b>💰 Your Loan Charges - Automatic</b>
+<p>Loan Amount: $<span id="c_amount">0</span></p>
+<p>Interest (20%): $<span id="c_interest">0</span></p>
+<p>Late Fee if late: 2% per day</p>
+<hr>
+<p style="font-size:18px"><b>Total To Repay: $<span id="c_total">0</span></b></p>
+<p style="font-size:13px;color:#555">You pay back in <span id="c_days">30</span> days</p>
+</div>
+<textarea id="a_reason" placeholder="Why do you need this loan?"></textarea>
+<button class="goldBtn" onclick="submitApplication()">SEND APPLICATION TO TENDAI</button>
+<p style="font-size:12px;text-align:center;color:#777">Application goes straight to Tendai on WhatsApp + Google Sheet | 0775 213 762</p>
+</div>
+<div id="ownerPage" class="hidden">
+<div id="myAlert"></div>
+<button class="goldBtn" onclick="remindMe()">📲 SEND REMINDER TO ME ON WHATSAPP</button>
+<button onclick="openSheet()">📊 OPEN GOOGLE SHEET - SEE ALL APPLICATIONS</button>
+<h3 class="sectionTitle">⏳ New Applications (This Phone Only)</h3>
+<div id="pendingList"></div>
+<h3 class="sectionTitle">Add Client Directly</h3>
+<input id="first" placeholder="First Name">
+<input id="last" placeholder="Surname">
+<input id="phone" placeholder="Phone e.g 0775213762">
+<input id="amount" type="number" placeholder="Amount $10 - $500">
+<label style="font-size:13px;color:#666">Interest 20% to 50%:</label>
+<select id="interest"><option value="20" selected>20% Interest</option><option value="25">25% Interest</option><option value="30">30% Interest</option><option value="35">35% Interest</option><option value="40">40% Interest</option><option value="45">45% Interest</option><option value="50">50% Interest</option></select>
+<label style="font-size:13px;color:#666">Date Taken:</label><input id="dateTaken" type="date">
+<label style="font-size:13px;color:#666">Loan Period:</label><select id="period"><option value="14">2 Weeks - 14 Days</option><option value="30" selected>1 Month - 30 Days</option></select>
+<button onclick="addClient()">SAVE CLIENT</button><br><br>
+<button onclick="toggleMoney()">💰 VIEW MONEY & PROFIT</button>
+<div id="moneySection" class="hidden">
+<div class="dash"><div class="card"><small>Money Still Out</small><b id="totalOut">$0</b></div><div class="card"><small>Money Collected</small><b id="totalCollected">$0</b></div><div class="card"><small>Overdue</small><b id="totalOverdue">$0</b></div><div class="card"><small>Due Tomorrow / Today</small><b id="totalDueSoon">$0</b></div></div>
+<div class="card profitCard" style="margin-top:10px"><small>📈 PROFIT THIS MONTH</small><b id="profitMonth">$0</b><br><small id="profitDetail" style="color:white;text-transform:none"></small></div>
+<div class="card" style="margin-top:10px"><small>Total Profit Expected</small><b id="profitTotal">$0</b></div>
+<div class="card" style="margin-top:10px"><small>Profit Already Collected</small><b id="profitCollected">$0</b></div>
+</div>
+<button onclick="toggleClients()">👥 VIEW CLIENTS</button>
+<div id="clientsSection" class="hidden"><div id="list"></div></div>
+</div>
+<div class="footer">© aVushtep Micro Finance - Empowering Small Businesses. Building Stronger Communities.<br>0775 213 762 | tendaipvushe@gmail.com | Masvingo, Zimbabwe | @avushtepmicrofinance</div>
+</div>
+</div>
+<script>
+let MY_NUMBER="263775213762";
+let BACKEND_URL = "PASTE_YOUR_URL_HERE";
+let SHEET_URL = "https://sheets.google.com";
+let clients=JSON.parse(localStorage.getItem('avushtep_clients')||'[]');
+let apps=JSON.parse(localStorage.getItem('avushtep_apps')||'[]');
+function showTab(t){ document.getElementById('applyPage').classList.toggle('hidden',t!=='apply'); document.getElementById('ownerPage').classList.toggle('hidden',t!=='owner'); document.getElementById('tabApply').classList.toggle('active',t==='apply'); document.getElementById('tabOwner').classList.toggle('active',t==='owner'); }
+function toggleMoney(){document.getElementById('moneySection').classList.toggle('hidden');}
+function toggleClients(){document.getElementById('clientsSection').classList.toggle('hidden');}
+function openSheet(){ window.open(SHEET_URL,'_blank'); }
+function calculateCharges(){
+  let amount=parseFloat(document.getElementById('a_amount').value)||0;
+  let days=parseInt(document.getElementById('a_period').value)||30;
+  let interest=amount*0.20;
+  let total=amount+interest;
+  if(amount>0){
+    document.getElementById('chargesBox').style.display='block';
+    document.getElementById('c_amount').textContent=amount.toFixed(2);
+    document.getElementById('c_interest').textContent=interest.toFixed(2);
+    document.getElementById('c_total').textContent=total.toFixed(2);
+    document.getElementById('c_days').textContent=days;
+  } else { document.getElementById('chargesBox').style.display='none'; }
+  return {interest:interest,total:total};
+}
+function submitApplication(){
+  let f=document.getElementById('a_first').value.trim(), l=document.getElementById('a_last').value.trim(), ph=document.getElementById('a_phone').value.trim(), am=parseFloat(document.getElementById('a_amount').value), bus="Micro Loan", per=document.getElementById('a_period').value, reason=document.getElementById('a_reason').value.trim();
+  if(!f||!l||!ph||!am){alert('Please fill all');return;}
+  if(am<10||am>500){alert('Loan must be $10 to $500 only');return;}
+  let ch=calculateCharges();
+  let data={first:f,last:l,phone:ph,amount:am,business:bus,period:per,reason:reason,date:new Date().toISOString().split('T')[0]};
+  if(BACKEND_URL && BACKEND_URL.indexOf('script.google')!==-1){
+    fetch(BACKEND_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)}).catch(()=>{});
+  }
+  apps.push(data); localStorage.setItem('avushtep_apps',JSON.stringify(apps));
+  let msg=`NEW LOAN APPLICATION - aVushtep Micro Finance\n\nName: ${f} ${l}\nPhone: ${ph}\nAmount: $${am}\nInterest (20%): $${ch.interest.toFixed(2)}\nTotal To Repay: $${ch.total.toFixed(2)}\nPeriod: ${per} days\nReason: ${reason}\nDate: ${data.date}\n\nPlease reply to client.`;
+  alert('Thank you '+f+'! Your application for $'+am+' was sent. Total to repay is $'+ch.total.toFixed(2)+'. Tendai will call you on '+ph+' soon.');
+  document.getElementById('a_first').value='';document.getElementById('a_last').value='';document.getElementById('a_phone').value='';document.getElementById('a_amount').value='';document.getElementById('a_reason').value='';
+  document.getElementById('chargesBox').style.display='none';
+  show();
+  window.open(`https://wa.me/${MY_NUMBER}?text=${encodeURIComponent(msg)}`,'_blank');
+}
+function approveApp(i){ let a=apps[i]; let intr=prompt('Approve '+a.first+' '+a.last+' for $'+a.amount+'\nChoose Interest 20% to 50%:','20'); if(!intr) return; intr=parseFloat(intr); if(intr<20||intr>50){alert('Interest must be 20% to 50%');return;} let taken=new Date(); let due=new Date(taken); due.setDate(due.getDate()+parseInt(a.period)); let interestAmt=a.amount*intr/100; let totalPay=a.amount+interestAmt; clients.push({first:a.first,last:a.last,phone:a.phone,amount:a.amount,interest:intr,interestAmt:interestAmt.toFixed(2),totalPay:totalPay.toFixed(2),taken:taken.toISOString().split('T')[0],due:due.toISOString().split('T')[0],period:a.period,paid:false}); apps.splice(i,1); localStorage.setItem('avushtep_clients',JSON.stringify(clients)); localStorage.setItem('avushtep_apps',JSON.stringify(apps)); alert('Approved! '+a.first+' must pay $'+totalPay+' - Profit $'+interestAmt.toFixed(2)); show(); }
+function rejectApp(i){ if(confirm('Reject?')){ apps.splice(i,1); localStorage.setItem('avushtep_apps',JSON.stringify(apps)); show(); } }
+function addClient(){ let f=document.getElementById('first').value, l=document.getElementById('last').value, p=document.getElementById('phone').value, a=document.getElementById('amount').value, intr=document.getElementById('interest').value, d=document.getElementById('dateTaken').value, per=parseInt(document.getElementById('period').value); if(!f||!l||!p||!a||!d){alert('Fill all');return;} a=parseFloat(a); if(a<10||a>500){alert('Loan must be $10 to $500');return;} let taken=new Date(d); let due=new Date(taken); due.setDate(due.getDate()+per); let interestAmt=a*parseFloat(intr)/100; let totalPay=a+interestAmt; clients.push({first:f,last:l,phone:p,amount:a,interest:intr,interestAmt:interestAmt.toFixed(2),totalPay:totalPay.toFixed(2),taken:d,due:due.toISOString().split('T')[0],period:per,paid:false}); localStorage.setItem('avushtep_clients',JSON.stringify(clients)); document.getElementById('first').value='';document.getElementById('last').value='';document.getElementById('phone').value='';document.getElementById('amount').value=''; alert('Client Saved - Must pay $'+totalPay+' - Profit $'+interestAmt.toFixed(2)); show(); }
+function show(){ let pHtml=''; apps.forEach((a,i)=>{ pHtml+=`<div class="client pending"><b>${a.first} ${a.last}</b> - Wants $${a.amount}<br>Phone: ${a.phone} | ${a.period} days<br>Reason: ${a.reason||'-'}<br>Date: ${a.date}<br><button class="paidBtn" onclick="approveApp(${i})">✅ APPROVE</button> <button class="del" onclick="rejectApp(${i})">Reject</button></div>`; }); document.getElementById('pendingList').innerHTML=pHtml||'No new applications on this phone - Check Google Sheet / WhatsApp for real applications'; let html=''; let dueTomorrow=[]; let today=new Date(); today.setHours(0,0,0,0); let now=new Date(); let curMonth=now.getMonth(); let curYear=now.getFullYear(); let out=0,collected=0,overdueAmt=0,dueSoonAmt=0,profitTotal=0,profitCollected=0,profitMonth=0; clients.forEach((c,i)=>{ let amt=parseFloat(c.amount)||0; let intrAmt=parseFloat(c.interestAmt||0); profitTotal+=intrAmt; if(c.paid){ collected+=parseFloat(c.totalPay||amt); profitCollected+=intrAmt; } else { out+=parseFloat(c.totalPay||amt); let dd=new Date(c.due); dd.setHours(0,0,0,0); let diff=Math.round((dd-today)/(1000*60*60*24)); if(diff<0) overdueAmt+=parseFloat(c.totalPay||amt); if(diff<=1&&diff>=0) dueSoonAmt+=parseFloat(c.totalPay||amt); } let dueD=new Date(c.due); if(dueD.getMonth()==curMonth&&dueD.getFullYear()==curYear) profitMonth+=intrAmt; let dueDate=new Date(c.due); dueDate.setHours(0,0,0,0); let diff=Math.round((dueDate-today)/(1000*60*60*24)); let cls='',label=''; if(c.paid) label='✅ PAID'; else if(diff<0){cls='over';label='OVERDUE by '+Math.abs(diff)+' days';} else if(diff==1){cls='due';label='DUE TOMORROW';dueTomorrow.push(c);} else if(diff==0){cls='due';label='DUE TODAY!';dueTomorrow.push(c);} else label='Due in '+diff+' days'; let msg=`Hi ${c.first}, this is aVushtep Micro Finance. Reminder: Your payment of $${c.totalPay} is due on ${c.due}. For help call 0775 213 762. Thank you.`; let waLink=`https://wa.me/263${c.phone.replace(/^0/,'')}?text=${encodeURIComponent(msg)}`; html+=`<div class="client ${cls}"><b>${c.first} ${c.last}</b><br>Loan: $${c.amount} | Interest: ${c.interest}% = $${c.interestAmt}<br><b>Must Pay: $${c.totalPay}</b><br>Phone: ${c.phone}<br>Taken: ${c.taken} | ${c.period} days<br><b>Due: ${c.due}</b><br><b>${label}</b><br><a class="wa" href="${waLink}" target="_blank">Send To Client</a><br><button class="paidBtn" onclick="markPaid(${i})">Mark Paid</button><button class="del" onclick="del(${i})">Delete</button></div>`; }); document.getElementById('totalOut').textContent='$'+out.toFixed(2); document.getElementById('totalCollected').textContent='$'+collected.toFixed(2); document.getElementById('totalOverdue').textContent='$'+overdueAmt.toFixed(2); document.getElementById('totalDueSoon').textContent='$'+dueSoonAmt.toFixed(2); document.getElementById('profitTotal').textContent='$'+profitTotal.toFixed(2); document.getElementById('profitCollected').textContent='$'+profitCollected.toFixed(2); document.getElementById('profitMonth').textContent='$'+profitMonth.toFixed(2); document.getElementById('profitDetail').textContent='Loans due in '+now.toLocaleString('default',{month:'long'})+' '+curYear; document.getElementById('list').innerHTML=html||'No clients yet'; if(dueTomorrow.length>0){ document.getElementById('myAlert').innerHTML=`<div class="alert">⚠️ HEY TENDAI! You have ${dueTomorrow.length} client(s) due tomorrow / today.</div>`; } else { document.getElementById('myAlert').innerHTML=''; } }
+function remindMe(){ let today=new Date(); today.setHours(0,0,0,0); let list=[]; clients.forEach(c=>{ if(c.paid) return; let dd=new Date(c.due); dd.setHours(0,0,0,0); let diff=Math.round((dd-today)/(1000*60*60*24)); if(diff<=1) list.push(`- ${c.first} ${c.last} - Must Pay $${c.totalPay} - Due ${c.due} - ${c.phone}`); }); if(list.length==0){alert('No one due tomorrow');return;} let text=`Hi Tendai, REMINDER - aVushtep Micro Finance:\n\nMoney Still Out: ${document.getElementById('totalOut').textContent}\nProfit This Month: ${document.getElementById('profitMonth').textContent}\n\nDue tomorrow / today:\n\n${list.join('\n')}`; window.open(`https://wa.me/${MY_NUMBER}?text=${encodeURIComponent(text)}`,'_blank'); }
+function del(i){ if(confirm('Delete?')){clients.splice(i,1);localStorage.setItem('avushtep_clients',JSON.stringify(clients));show();}}
+function markPaid(i){clients[i].paid=true;localStorage.setItem('avushtep_clients',JSON.stringify(clients));show();}
+document.getElementById('dateTaken').value=new Date().toISOString().split('T')[0];
+show();
+</script>
+</body>
+</html>
