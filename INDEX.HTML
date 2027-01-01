@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>aVushtep Micro Finance | Finance Made Simple</title>
+<link rel="icon" type="image/jpeg" href="logo.jpg">
+<style>
+:root{--green:#0B3D2E;--gold:#C9A227;--white:#fff;--light:#F7F7F2;--dark:#222}
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+html{scroll-behavior:smooth}
+body{color:var(--dark);line-height:1.6}
+a{text-decoration:none}
+header{display:flex;justify-content:space-between;align-items:center;padding:12px 8%;background:var(--green);position:sticky;top:0;z-index:10}
+.logo{display:flex;align-items:center;gap:12px}
+.logo img{width:58px;height:58px;object-fit:contain;border-radius:50%;background:#fff}
+.logo-text{font-size:28px;font-weight:bold;color:var(--gold);line-height:1}
+.logo-text span{display:block;font-size:11px;letter-spacing:3px;color:var(--white);font-weight:normal;margin-top:4px}
+nav a{color:var(--white);margin-left:28px}
+nav a:hover{color:var(--gold)}
+.btn{background:var(--gold);color:var(--green);padding:15px 35px;border-radius:30px;font-weight:bold;display:inline-block;border:none;cursor:pointer;font-size:16px;text-align:center}
+.btn-small{padding:10px 22px}
+.menu-btn{display:none;background:none;border:none;color:var(--white);font-size:30px;cursor:pointer}
+.hero{background:linear-gradient(rgba(11,61,46,.88),rgba(11,61,46,.88)),url('https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=1600') center/cover;color:var(--white);text-align:center;padding:110px 20px}
+.hero img{width:150px;height:150px;object-fit:contain;border-radius:50%;background:#fff;margin-bottom:25px}
+.hero h1{font-size:60px;line-height:1.1;margin-bottom:20px}
+.hero h1 span{color:var(--gold)}
+.hero p{font-size:19px;max-width:650px;margin:0 auto 38px}
+.section{padding:80px 8%;text-align:center}
+.section h2{font-size:38px;color:var(--green);margin-bottom:15px}
+.section>p{max-width:650px;margin:0 auto 45px;color:#555}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:25px}
+.card{background:var(--white);padding:35px 25px;border-radius:18px;box-shadow:0 8px 30px rgba(0,0,0,.08);text-align:left}
+.card h3{color:var(--green);margin-bottom:12px;font-size:22px}
+.card .price{font-size:24px;font-weight:bold;color:var(--gold);margin:15px 0}
+.light{background:var(--light)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:25px}
+.step{background:var(--green);color:var(--white);padding:32px 22px;border-radius:18px}
+.step b{font-size:38px;color:var(--gold);display:block;margin-bottom:10px}
+.box{max-width:650px;margin:0 auto;background:var(--white);padding:35px;border-radius:20px;box-shadow:0 8px 30px rgba(0,0,0,.10);text-align:left}
+label{font-weight:bold;color:var(--green);display:block;margin:18px 0 7px}
+input,select,textarea{width:100%;padding:14px;border:1px solid #ccc;border-radius:10px;font-size:16px;background:#fff}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--gold);border-color:var(--gold)}
+.box .btn{width:100%;margin-top:20px}
+.result{background:var(--green);color:var(--white);border-radius:15px;padding:22px;margin-top:25px}
+.result div{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid rgba(255,255,255,.2)}
+.result div:last-child{border:none;font-size:20px;font-weight:bold;color:var(--gold)}
+.note{font-size:13px;color:#666;text-align:center;margin-top:15px}
+.req{text-align:left;max-width:650px;margin:0 auto;background:var(--white);padding:30px;border-radius:18px;box-shadow:0 8px 30px rgba(0,0,0,.08)}
+.req li{margin:10px 0 10px 20px}
+footer{background:#07271E;color:var(--white);text-align:center;padding:35px 20px}
+footer img{width:90px;height:90px;object-fit:contain;border-radius:50%;background:#fff;margin-bottom:12px}
+.whatsapp{position:fixed;right:18px;bottom:18px;background:#25D366;color:#fff;padding:14px 20px;border-radius:30px;font-weight:bold;box-shadow:0 8px 25px rgba(0,0,0,.25);z-index:20}
+@media(max-width:768px){
+  .menu-btn{display:block}
+  header .btn-small{display:none}
+  nav{display:none;position:absolute;top:82px;left:0;width:100%;background:var(--green);padding:20px 8%}
+  nav.show{display:block}
+  nav a{display:block;margin:15px 0}
+  .logo img{width:48px;height:48px}
+  .logo-text{font-size:23px}
+  .hero{padding:80px 20px}
+  .hero h1{font-size:42px}
+  .hero img{width:120px;height:120px}
+  .section{padding:60px 5%}
+  .section h2{font-size:30px}
+  .box{padding:25px 20px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">
+    <img src="logo.jpg" alt="aVushtep Micro Finance Logo">
+    <div class="logo-text">aVushtep<span>MICRO FINANCE</span></div>
+  </div>
+  <nav id="menu">
+    <a href="#">Home</a><a href="#loans">Loans</a><a href="#calculator">Calculator</a>
+    <a href="#how">How It Works</a><a href="#apply">Apply</a>
+  </nav>
+  <a href="#apply" class="btn btn-small">Apply for a Loan</a>
+  <button class="menu-btn" onclick="toggleMenu()">☰</button>
+</header>
+
+<section class="hero">
+  <img src="logo.jpg" alt="aVushtep Micro Finance Logo">
+  <h1>Finance Made <span>Simple</span></h1>
+  <p>aVushtep Micro Finance helps individuals and businesses grow with fast, fair and simple loans.</p>
+  <a href="#apply" class="btn">Apply for a Loan</a>
+</section>
+
+<section class="section" id="loans">
+  <h2>Our Loans</h2>
+  <p>Choose a loan that fits your needs. Clear terms, no hidden charges.</p>
+  <div class="cards">
+    <div class="card"><h3>Personal Loan</h3><p>For emergencies, school fees, rent and family needs.</p><div class="price">Fast Approval</div><a href="#apply" class="btn btn-small">Apply Now</a></div>
+    <div class="card"><h3>Business Loan</h3><p>For stock, equipment and growing your business.</p><div class="price">Grow Faster</div><a href="#apply" class="btn btn-small">Apply Now</a></div>
+    <div class="card"><h3>Salary Loan</h3><p>For employed clients who need money before payday.</p><div class="price">Simple Terms</div><a href="#apply" class="btn btn-small">Apply Now</a></div>
+  </div>
+</section>
+
+<section class="section light" id="calculator">
+  <h2>Loan Calculator</h2>
+  <p>See your interest and total repayment before you apply.</p>
+  <div class="box">
+    <label>Amount Needed (USD)</label>
+    <input id="calcAmount" type="number" value="250" min="1" oninput="calculate()">
+    <label>Repayment Period</label>
+    <select id="calcPeriod" onchange="calculate()">
+      <option value="2" data-rate="20" selected>2 weeks - 20% interest</option>
+      <option value="3" data-rate="30">3 weeks - 30% interest</option>
+      <option value="4" data-rate="40">4 weeks - 40% interest</option>
+    </select>
+    <div class="result">
+      <div><span>Loan Amount</span><span id="rAmount">$250.00</span></div>
+      <div><span>Interest</span><span id="rInterest">$50.00</span></div>
+      <div><span>Total to Pay Back</span><span id="rTotal">$300.00</span></div>
+    </div>
+    <a href="#apply" class="btn">Apply for This Loan</a>
+    <p class="note">Final approval depends on verification. Terms will be confirmed before disbursement.</p>
+  </div>
+</section>
+
+<section class="section" id="how">
+  <h2>How It Works</h2>
+  <p>Getting a loan should not be difficult.</p>
+  <div class="steps">
+    <div class="step"><b>1</b><h3>Apply</h3><p>Fill the form below.</p></div>
+    <div class="step"><b>2</b><h3>We Verify</h3><p>We check your details and documents.</p></div>
+    <div class="step"><b>3</b><h3>Get Money</h3><p>Once approved, you receive your loan fast.</p></div>
+  </div>
+</section>
+
+<section class="section light">
+  <h2>Requirements</h2>
+  <p>Please prepare these before applying.</p>
+  <ul class="req">
+    <li>National ID</li><li>Proof of residence</li>
+    <li>Proof of income / business</li><li>Active phone / WhatsApp number</li>
+    <li>Collateral or guarantor, if required</li>
+  </ul>
+</section>
+
+<section class="section" id="apply">
+  <h2>Apply for a Loan</h2>
+  <p>Fill this form, press submit, and it will come straight to our WhatsApp.</p>
+  <form class="box" onsubmit="sendToWhatsApp(event)">
+    <label>Full Name</label>
+    <input id="name" type="text" placeholder="e.g. Tendai Vushe" required>
+    <label>Phone / WhatsApp Number</label>
+    <input id="phone" type="tel" placeholder="e.g. 0771234567" required>
+    <label>Loan Type</label>
+    <select id="type" required>
+      <option value="">Select loan type</option>
+      <option>Personal Loan</option><option>Business Loan</option><option>Salary Loan</option>
+    </select>
+    <label>Amount Needed (USD)</label>
+    <input id="formAmount" type="number" value="250" min="1" oninput="syncFromForm()" required>
+    <label>Repayment Period</label>
+    <select id="formPeriod" onchange="syncFromForm()" required>
+      <option value="2" data-rate="20" selected>2 weeks - 20% interest</option>
+      <option value="3" data-rate="30">3 weeks - 30% interest</option>
+      <option value="4" data-rate="40">4 weeks - 40% interest</option>
+    </select>
+    <label>Loan Start Date</label>
+    <input id="startDate" type="date" required onchange="calculate()">
+    <label>Remind Me</label>
+    <select id="reminder">
+      <option value="1" selected>1 day before due date</option>
+      <option value="0">On the due date</option>
+      <option value="2">2 days before due date</option>
+      <option value="3">3 days before due date</option>
+    </select>
+    <label>Due Date</label>
+    <input id="dueDate" type="text" readonly>
+    <label>What is the loan for?</label>
+    <textarea id="purpose" rows="3" placeholder="e.g. Business stock" required></textarea>
+    <div class="result">
+      <div><span>Amount</span><span id="fAmount">$250.00</span></div>
+      <div><span>Interest</span><span id="fInterest">$50.00</span></div>
+      <div><span>Total to Pay Back</span><span id="fTotal">$300.00</span></div>
+    </div>
+    <button type="submit" class="btn">Submit on WhatsApp</button>
+    <button type="button" class="btn" style="background:var(--green);color:#fff" onclick="addCalendarReminder()">Add Reminder to My Phone</button>
+    <p class="note">WhatsApp will open with your application already written. Just press send.</p>
+  </form>
+</section>
+
+<footer>
+  <img src="logo.jpg" alt="aVushtep Micro Finance Logo">
+  <p><b>aVushtep MICRO FINANCE</b> | Finance Made Simple</p>
+  <p>Call / WhatsApp: +263 775 213 762</p>
+  <p>&copy; 2027 aVushtep Micro Finance. All rights reserved.</p>
+</footer>
+
+<a class="whatsapp" href="https://wa.me/263775213762" target="_blank">WhatsApp Us</a>
+
+<script>
+function toggleMenu(){document.getElementById('menu').classList.toggle('show');}
+function money(n){return "$"+n.toFixed(2);}
+function formatDate(d){return d.toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'});}
+function getCalc(){
+  let amount=parseFloat(document.getElementById('calcAmount').value)||0;
+  let sel=document.getElementById('calcPeriod');
+  let weeks=parseInt(sel.value);
+  let rate=parseFloat(sel.options[sel.selectedIndex].dataset.rate);
+  let interest=amount*(rate/100);
+  let startInput=document.getElementById('startDate');
+  if(startInput && !startInput.value){startInput.value=new Date().toISOString().split('T')[0];}
+  let start=startInput && startInput.value ? new Date(startInput.value) : new Date();
+  let due=new Date(start); due.setDate(due.getDate()+(weeks*7));
+  return{amount,weeks,rate,interest,total:amount+interest,start,due};
+}
+function calculate(){
+  let c=getCalc();
+  document.getElementById('rAmount').innerText=money(c.amount);
+  document.getElementById('rInterest').innerText=money(c.interest);
+  document.getElementById('rTotal').innerText=money(c.total);
+  document.getElementById('formAmount').value=c.amount;
+  document.getElementById('formPeriod').value=c.weeks;
+  document.getElementById('fAmount').innerText=money(c.amount);
+  document.getElementById('fInterest').innerText=money(c.interest);
+  document.getElementById('fTotal').innerText=money(c.total);
+  document.getElementById('dueDate').value=formatDate(c.due);
+  return c;
+}
+function syncFromForm(){
+  document.getElementById('calcAmount').value=document.getElementById('formAmount').value;
+  document.getElementById('calcPeriod').value=document.getElementById('formPeriod').value;
+  calculate();
+}
+function addCalendarReminder(){
+  let c=calculate();
+  let remindDays=parseInt(document.getElementById('reminder').value);
+  let remindDate=new Date(c.due);
+  remindDate.setDate(remindDate.getDate()-remindDays);
+  remindDate.setHours(9,0,0);
+  let end=new Date(remindDate); end.setHours(10,0,0);
+  function icsDate(d){return d.toISOString().replace(/[-:]/g,'').split('.')[0]+'Z';}
+  let ics="BEGIN:VCALENDAR\nVERSION:2.0\nBEGIN:VEVENT\nDTSTART:"+icsDate(remindDate)+"\nDTEND:"+icsDate(end)+"\nSUMMARY:aVushtep Loan Due - "+money(c.total)+"\nDESCRIPTION:Reminder to pay aVushtep Micro Finance "+money(c.total)+" by "+formatDate(c.due)+". WhatsApp +263775213762\nBEGIN:VALARM\nTRIGGER:-PT0M\nACTION:DISPLAY\nDESCRIPTION:Loan payment reminder\nEND:VALARM\nEND:VEVENT\nEND:VCALENDAR";
+  let blob=new Blob([ics],{type:'text/calendar'});
+  let a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);
+  a.download='aVushtep-loan-reminder.ics';
+  a.click();
+  alert('Reminder downloaded. Open the file to save it in your phone calendar.');
+}
+function sendToWhatsApp(event){
+  event.preventDefault();
+  let c=calculate();
+  let remindText=document.getElementById('reminder').options[document.getElementById('reminder').selectedIndex].text;
+  let message="Hello aVushtep Micro Finance, I want to apply for a loan.\n\n"+
+  "Name: "+document.getElementById('name').value+"\n"+
+  "Phone: "+document.getElementById('phone').value+"\n"+
+  "Loan Type: "+document.getElementById('type').value+"\n"+
+  "Amount: "+money(c.amount)+"\n"+
+  "Period: "+c.weeks+" weeks ("+c.rate+"% interest)\n"+
+  "Interest: "+money(c.interest)+"\n"+
+  "Total to Pay Back: "+money(c.total)+"\n"+
+  "Start Date: "+formatDate(c.start)+"\n"+
+  "Due Date: "+formatDate(c.due)+"\n"+
+  "Customer Reminder: "+remindText+"\n"+
+  "Purpose: "+document.getElementById('purpose').value+"\n\n"+
+  "Please also set your reminder for my due date.";
+  window.open("https://wa.me/263775213762?text="+encodeURIComponent(message),"_blank");
+}
+calculate();
+</script>
+</body>
+</html>
